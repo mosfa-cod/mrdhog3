@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منصة المعلم المبدع - أوفلاين</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts - Tajawal (Arabic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  
+  <!-- React and ReactDOM CDNs (Production) -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  
+  <!-- Babel CDN (For client-side JSX transpilation) -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Tajawal', sans-serif;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    @keyframes zoomIn {
+      from { transform: scale(1); }
+      to { transform: scale(1.15); }
+    }
+    @keyframes panRight {
+      from { transform: scale(1.1) translateX(-3%); }
+      to { transform: scale(1.1) translateX(3%); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes bubblePop {
+      0% { opacity: 0; transform: translateX(-50%) translateY(20px) scale(0.95); }
+      100% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+    }
+  </style>
+<script src="/_aistudio-iframe.js"></script></head>
+<body class="min-h-screen bg-slate-950 text-slate-50 selection:bg-teal-500/30 selection:text-teal-300">
+
+  <div id="root"></div>
+
+  <!-- React Application using Babel -->
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    const IndexedDBName = "TeacherStudioDB";
+    const StoreName = "movies";
+
+    // ---- SVG Prodedural Art Library (Arabic keywords matcher) ----
+    function generateLocalArtSvg(text) {
+      const normalizedText = text.toLowerCase();
+      
+      const nightKeywords = ["ليل", "نجوم", "قمر", "مساء", "عتمة", "سوداء", "كواكب", "فضاء", "ظلام"];
+      const oceanKeywords = ["بحر", "مياه", "ماء", "سمك", "سمكة", "حوت", "سفينة", "مركب", "موج", "أمواج", "نهر"];
+      const natureKeywords = ["شمس", "نهار", "صباح", "شروق", "ضياء", "نور", "دافئ", "حديقة", "بستان", "غابة", "طبيعة", "عشب", "شجرة", "أشجار", "زهرة", "زهور", "ورد", "حقل", "ريف"];
+      const houseKeywords = ["بيت", "منزل", "دار", "غرفة", "غرف", "أسرة", "عائلة", "بناية", "سكن"];
+      const schoolKeywords = ["مدرسة", "صف", "سبورة", "درس", "كتاب", "دفتر", "معلم", "معلمة", "تلميذ", "حساب", "رسم", "قلم", "جامعة", "تعليم"];
+
+      const hasKeyword = (words) => words.some(w => normalizedText.includes(w));
+
+      if (hasKeyword(nightKeywords)) {
+        return `
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+            <rect width="800" height="450" fill="#0f172a" rx="20"/>
+            <polygon points="120,80 125,95 140,95 128,105 132,120 120,110 108,120 112,105 100,95 115,95" fill="#fef08a" />
+            <polygon points="250,150 253,160 263,160 255,167 258,177 250,170 242,177 245,167 237,160 247,160" fill="#a5f3fc" />
+            <polygon points="680,260 683,270 693,270 685,277 688,287 680,280 672,287 675,277 667,270 677,270" fill="#fbcfe8" />
+            <polygon points="450,100 452,108 460,108 454,113 456,121 450,116 444,121 446,113 440,108 448,108" fill="#fef08a" />
+            <path d="M 600,100 A 55,55 0 1,0 660,155 A 42,42 0 1,1 600,100 Z" fill="#fef08a" opacity="0.95" />
+            <g transform="translate(320, 180)">
+              <ellipse cx="60" cy="50" rx="40" ry="15" fill="#a855f7" />
+              <ellipse cx="60" cy="40" rx="25" ry="18" fill="#38bdf8" opacity="0.8" />
+              <circle cx="35" cy="50" r="3" fill="#fb923c" />
+              <circle cx="60" cy="52" r="3" fill="#fb923c" />
+              <path d="M 45,50 Q 60,65 75,50" stroke="#f43f5e" stroke-width="2" fill="none" />
+            </g>
+            <rect x="50" y="340" width="700" height="75" fill="#1e293b" opacity="0.9" rx="15" stroke="#475569" stroke-width="2"/>
+            <text x="50%" y="380" dominant-baseline="middle" text-anchor="middle" font-family="'Tajawal', sans-serif" font-size="24" font-weight="bold" fill="#f8fafc">${text}</text>
+          </svg>
+        `;
+      }
+      
+      if (hasKeyword(oceanKeywords)) {
+        return `
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+            <rect width="800" height="450" fill="#bae6fd" rx="20"/>
+            <circle cx="100" cy="90" r="35" fill="#fef08a" opacity="0.9" />
+            <g fill="#ffffff" opacity="0.85">
+              <circle cx="580" cy="70" r="25"/>
+              <circle cx="610" cy="60" r="35"/>
+              <rect x="580" y="70" width="60" height="25" rx="10"/>
+            </g>
+            <path d="M 0,220 Q 200,190 400,220 T 800,220 L 800,450 L 0,450 Z" fill="#0284c7" />
+            <g transform="translate(250, 140)">
+              <path d="M 10,45 L 110,45 L 90,75 L 30,75 Z" fill="#d97706" />
+              <line x1="60" y1="45" x2="60" y2="5" stroke="#78350f" stroke-width="4" />
+              <polygon points="60,5 60,40 100,32" fill="#f8fafc" />
+            </g>
+            <g transform="translate(520, 290)">
+              <path d="M 20,10 C 40,-5 60,10 70,10 L 85,0 L 80,20 L 85,40 L 70,30 C 60,30 40,45 20,30 Z" fill="#fb923c" />
+              <circle cx="35" cy="15" r="4" fill="white" />
+              <circle cx="36" cy="15" r="2" fill="black" />
+            </g>
+            <rect x="50" y="340" width="700" height="75" fill="#0c4a6e" opacity="0.85" rx="15" stroke="#0284c7" stroke-width="2"/>
+            <text x="50%" y="380" dominant-baseline="middle" text-anchor="middle" font-family="'Tajawal', sans-serif" font-size="24" font-weight="bold" fill="#f8fafc">${text}</text>
+          </svg>
+        `;
+      }
+
+      if (hasKeyword(natureKeywords)) {
+        return `
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+            <rect width="800" height="450" fill="#bae6fd" rx="20"/>
+            <circle cx="110" cy="110" r="35" fill="#fef08a" />
+            <path d="M -100,340 Q 200,270 500,340 T 900,320 L 900,450 L -100,450 Z" fill="#86efac" />
+            <path d="M -50,365 Q 300,310 700,365 T 850,370 L 850,450 L -50,455 Z" fill="#4ade80" />
+            <g transform="translate(560, 180)">
+              <rect x="35" y="80" width="20" height="90" fill="#a16207" rx="3" />
+              <circle cx="45" cy="60" r="50" fill="#15803d" />
+              <circle cx="15" cy="45" r="40" fill="#16a34a" />
+              <circle cx="15" cy="45" r="7" fill="#dc2626" />
+              <circle cx="55" cy="30" r="7" fill="#dc2626" />
+            </g>
+            <rect x="50" y="340" width="700" height="75" fill="#14532d" opacity="0.85" rx="15" stroke="#22c55e" stroke-width="2"/>
+            <text x="50%" y="380" dominant-baseline="middle" text-anchor="middle" font-family="'Tajawal', sans-serif" font-size="24" font-weight="bold" fill="#f8fafc">${text}</text>
+          </svg>
+        `;
+      }
+
+      if (hasKeyword(houseKeywords)) {
+        return `
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+            <rect width="800" height="450" fill="#fef3c7" rx="20"/>
+            <rect x="0" y="330" width="800" height="120" fill="#cbd5e1" />
+            <rect x="0" y="325" width="800" height="8" fill="#4ade80" />
+            <g transform="translate(250, 140)">
+              <rect x="50" y="70" width="200" height="120" fill="#fecdd3" rx="8" />
+              <polygon points="30,70 150,-5 270,70" fill="#ef4444" />
+              <rect x="125" y="120" width="50" height="70" fill="#78350f" rx="4" />
+              <rect x="75" y="95" width="35" height="35" fill="#93c5fd" stroke="#475569" stroke-width="2.5" rx="4" />
+              <rect x="190" y="95" width="35" height="35" fill="#93c5fd" stroke="#475569" stroke-width="2.5" rx="4" />
+            </g>
+            <rect x="50" y="340" width="700" height="75" fill="#4d1d1d" opacity="0.85" rx="15" stroke="#ef4444" stroke-width="2"/>
+            <text x="50%" y="380" dominant-baseline="middle" text-anchor="middle" font-family="'Tajawal', sans-serif" font-size="24" font-weight="bold" fill="#f8fafc">${text}</text>
+          </svg>
+        `;
+      }
+
+      if (hasKeyword(schoolKeywords)) {
+        return `
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+            <rect width="800" height="450" fill="#334155" rx="20"/>
+            <rect x="50" y="40" width="700" height="280" fill="#047857" stroke="#78350f" stroke-width="14" rx="15" />
+            <text x="400" y="100" font-family="'Tajawal', sans-serif" font-weight="bold" font-size="38" fill="#ffffff" opacity="0.85" text-anchor="middle">أ ب ت ث ج ح خ</text>
+            <text x="180" y="180" font-family="'JetBrains Mono', monospace" font-size="24" fill="#a7f3d0" opacity="0.75">١ + ٢ = ٣</text>
+            <rect x="300" y="313" width="200" height="7" fill="#d97706" rx="2" />
+            <rect x="50" y="340" width="700" height="75" fill="#1e293b" opacity="0.9" rx="15" stroke="#047857" stroke-width="2"/>
+            <text x="50%" y="380" dominant-baseline="middle" text-anchor="middle" font-family="'Tajawal', sans-serif" font-size="24" font-weight="bold" fill="#f8fafc">${text}</text>
+          </svg>
+        `;
+      }
+
+      // Generic
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+          <rect width="800" height="450" fill="#fafaf9" rx="20"/>
+          <rect x="20" y="20" width="760" height="410" fill="none" stroke="#22c55e" stroke-width="6" stroke-dasharray="12, 12" rx="15" opacity="0.6"/>
+          <polygon points="400,100 422,150 477,153 435,190 448,245 400,215 352,245 365,190 323,153 378,150" fill="#fcd34d" stroke="#f59e0b" stroke-width="4" stroke-linejoin="round" />
+          <circle cx="388" cy="170" r="4" fill="#451a03" />
+          <circle cx="412" cy="170" r="4" fill="#451a03" />
+          <path d="M 392,185 Q 400,195 408,185" fill="none" stroke="#451a03" stroke-width="3" stroke-linecap="round" />
+          <rect x="50" y="340" width="700" height="75" fill="#f5f5f4" opacity="0.95" rx="15" stroke="#d6d3d1" stroke-width="3"/>
+          <text x="50%" y="380" dominant-baseline="middle" text-anchor="middle" font-family="'Tajawal', sans-serif" font-size="24" font-weight="bold" fill="#1c1917">${text}</text>
+        </svg>
+      `;
+    }
+
+    // ---- Main React App ----
+    function App() {
+      const [activeView, setActiveView] = useState('home');
+      const [storyText, setStoryText] = useState('');
+      const [storyTitle, setStoryTitle] = useState('');
+      const [imageTitle, setImageTitle] = useState('');
+      const [uploadedImage, setUploadedImage] = useState(null);
+      const [settings, setSettings] = useState({
+        cols: 2,
+        rows: 2,
+        voice: 'Puck',
+        duration: 8,
+        transition: 'zoom'
+      });
+      const [loading, setLoading] = useState({ active: false, text: '' });
+      const [toast, setToast] = useState(null);
+      const [currentMovie, setCurrentMovie] = useState(null);
+      const [playerIndex, setPlayerIndex] = useState(0);
+      const [playerIsPlaying, setPlayerIsPlaying] = useState(false);
+      const [isMuted, setIsMuted] = useState(false);
+      const [isEnded, setIsEnded] = useState(false);
+      const [savedLessons, setSavedLessons] = useState([]);
+      const [localModeActive, setLocalModeActive] = useState(() => {
+        return localStorage.getItem('local_mode_active') === 'true';
+      });
+
+      const fileInputRef = useRef(null);
+      const timerRef = useRef(null);
+
+      useEffect(() => {
+        initDB();
+      }, []);
+
+      const showToast = (msg, type = 'success') => {
+        setToast({ msg, type });
+        setTimeout(() => setToast(null), 3500);
+      };
+
+      const toggleLocalMode = () => {
+        setLocalModeActive(prev => {
+          const next = !prev;
+          localStorage.setItem('local_mode_active', String(next));
+          if (next) {
+            showToast("💡 تم تفعيل وضع معالجة المشاهد المحلي السريع!");
+          } else {
+            showToast("🚀 تم تشغيل الاعتماد على الذكاء الاصطناعي السحابية.");
+          }
+          return next;
+        });
+      };
+
+      // ---- IndexedDB local Database operations ----
+      const initDB = () => {
+        const request = indexedDB.open(IndexedDBName, 1);
+        request.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(StoreName)) {
+            db.createObjectStore(StoreName, { keyPath: 'id' });
+          }
+        };
+        request.onsuccess = () => {
+          loadLessonsFromDB();
+        };
+      };
+
+      const loadLessonsFromDB = () => {
+        const request = indexedDB.open(IndexedDBName, 1);
+        request.onsuccess = (e) => {
+          const db = e.target.result;
+          const tx = db.transaction(StoreName, 'readonly');
+          const store = tx.objectStore(StoreName);
+          const getReq = store.getAll();
+          getReq.onsuccess = () => {
+            const sorted = (getReq.result || []).sort((a, b) => b.createdAt - a.createdAt);
+            setSavedLessons(sorted);
+          };
+        };
+      };
+
+      const saveLessonToDB = (lesson) => {
+        const request = indexedDB.open(IndexedDBName, 1);
+        request.onsuccess = (e) => {
+          const db = e.target.result;
+          const tx = db.transaction(StoreName, 'readwrite');
+          const store = tx.objectStore(StoreName);
+          const putReq = store.put(lesson);
+          putReq.onsuccess = () => {
+            showToast("✓ تم حفظ الدرس بنجاح في المكتبة المحلية!");
+            loadLessonsFromDB();
+          };
+        };
+      };
+
+      const deleteLessonFromDB = (id, e) => {
+        e.stopPropagation();
+        if (!confirm("هل أنت متأكد من حذف هذا الدرس بشكل نهائي؟")) return;
+
+        const request = indexedDB.open(IndexedDBName, 1);
+        request.onsuccess = (e) => {
+          const db = e.target.result;
+          const tx = db.transaction(StoreName, 'readwrite');
+          const store = tx.objectStore(StoreName);
+          const delReq = store.delete(id);
+          delReq.onsuccess = () => {
+            showToast("✓ تم إزالة الدرس بنجاح");
+            loadLessonsFromDB();
+          };
+        };
+      };
+
+      // ---- Process story logic ----
+      const processStoryMode = async () => {
+        const text = storyText.trim();
+        if (!text) {
+          showToast("برجاء كتابة القصة أو النص أولاً", "error");
+          return;
+        }
+        const title = storyTitle.trim() || 'قصة تربوية سحرية';
+
+        const apiKey = localStorage.getItem('gemini_api_key') || '';
+        const runOffline = localModeActive || !apiKey;
+
+        if (runOffline) {
+          setLoading({ active: true, text: 'جاري تقسيم النص وإنشاء الرسوم أوفلاين كلياً...' });
+          setTimeout(() => {
+            const sceneTexts = text.split(/[.،؛؟\n]+/).map(s => s.trim()).filter(s => s.length > 3).slice(0, 5);
+            if (sceneTexts.length === 0) sceneTexts.push(text.substring(0, 60));
+
+            const generatedScenes = sceneTexts.map(sceneText => {
+              const svgMarkup = generateLocalArtSvg(sceneText);
+              const b64 = btoa(unescape(encodeURIComponent(svgMarkup.trim())));
+              return {
+                img: `data:image/svg+xml;base64,${b64}`,
+                text: sceneText,
+                audio: null,
+                audioSource: 'local',
+                imgMethodUsed: 'svg-local-offline'
+              };
+            });
+
+            const newLesson = {
+              id: Date.now().toString(),
+              title,
+              type: 'story',
+              scenes: generatedScenes,
+              createdAt: Date.now()
+            };
+
+            setCurrentMovie(newLesson);
+            setPlayerIndex(0);
+            setIsEnded(false);
+            setPlayerIsPlaying(true);
+            setLoading({ active: false, text: '' });
+            setActiveView('player');
+          }, 1200);
+          return;
+        }
+
+        // Live Mode calling Gemini API inside index.html directly!
+        setLoading({ active: true, text: 'جاري الاتصال بـ Gemini لتقسيم المشاهد...' });
+        try {
+          const splitPrompt = `قم بتحليل هذه القصة: "${text}".
+المهمة: قسم القصة إلى 5 مشاهد قصيرة جداً ومناسبة للأطفال (بحد أقصى 5 كلمات للمشهد لكي يسهل فهمها وقراءتها).
+يجب أن يكون الرد عبارة عن مصفوفة JSON تحتوي فقط على 5 نصوص قصيرة باللغة العربية ولا تحتوي على أي نص إضافي خارج الصيغة.
+مثال: ["يطير التنين عالياً", "يبحث عن الكهف", "يجد كنزاً سحرياً", "يفرح بجمال المكان", "يعود سعيداً لأهله"]`;
+
+          const splitUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+          const splitRes = await fetch(splitUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: splitPrompt }] }],
+              generationConfig: {
+                responseMimeType: "application/json",
+                responseSchema: {
+                  type: "ARRAY",
+                  items: { type: "STRING" }
+                }
+              }
+            })
+          });
+
+          if (!splitRes.ok) throw new Error("تعذر الاتصال بـ Gemini للتقسيم.");
+
+          const splitData = await splitRes.json();
+          const responseText = splitData.candidates?.[0]?.content?.parts?.[0]?.text || "[]";
+          let sceneTexts = [];
+          try {
+            sceneTexts = JSON.parse(responseText.trim());
+          } catch {
+            sceneTexts = text.split(/[.،؛؟\n]+/).map(s => s.trim()).filter(s => s.length > 3).slice(0, 5);
+          }
+
+          if (sceneTexts.length === 0) sceneTexts.push(text);
+
+          const generatedScenes = [];
+
+          for (let i = 0; i < sceneTexts.length; i++) {
+            const sceneText = sceneTexts[i];
+            setLoading({ active: true, text: `جاري رسم المشهد الذكي ${i + 1} من ${sceneTexts.length}...` });
+
+            try {
+              const svgPrompt = `يمكنك رسم وتصميم رسمة كرتونية متكاملة للأطفال بلغة SVG.
+موضوع الرسمة هو المشهد التالي: "${sceneText}"
+المطلوب:
+كتابة كود SVG كامل ومنسق وجميل جداً ومفعم بالألوان الزاهية ليمثل هذا المشهد التعليمي المذكور (يفضل استخدام مساحة عرض viewBox="0 0 800 450").
+شروط هامة:
+1. لا تكتب أي كود خارق، فقط كود الـ SVG الصافي والكامل من البداية للنهاية.
+2. لا تفتح ملفات بلغة HTML ولا تضع ديباجات ماركداون.
+3. لا تكتب أي كلام توضيحي، فقط كود الـ SVG الصافي والكامل.
+4. اجعل الأشكال كرتونية وواضحة جداً لطلاب المدارس والأطفال وشاملة عناصر الخلفية المناسبة.`;
+
+              const svgRes = await fetch(splitUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ contents: [{ parts: [{ text: svgPrompt }] }] })
+              });
+
+              if (!svgRes.ok) throw new Error();
+
+              const svgData = await svgRes.json();
+              let svgCode = svgData.candidates?.[0]?.content?.parts?.[0]?.text || "";
+              if (svgCode.startsWith("```")) {
+                svgCode = svgCode.replace(/^```[a-z]*\n?/i, "").replace(/\n?```$/i, "").trim();
+              }
+
+              if (svgCode.includes("<svg") && svgCode.includes("</svg>")) {
+                const b64 = btoa(unescape(encodeURIComponent(svgCode.trim())));
+                generatedScenes.push({
+                  img: `data:image/svg+xml;base64,${b64}`,
+                  text: sceneText,
+                  audio: null,
+                  audioSource: 'local',
+                  imgMethodUsed: 'svg-dynamic-ai'
+                });
+              } else {
+                throw new Error();
+              }
+            } catch {
+              // Failover
+              const svgMarkup = generateLocalArtSvg(sceneText);
+              const b64 = btoa(unescape(encodeURIComponent(svgMarkup.trim())));
+              generatedScenes.push({
+                img: `data:image/svg+xml;base64,${b64}`,
+                text: sceneText,
+                audio: null,
+                audioSource: 'local',
+                imgMethodUsed: 'svg-local-offline'
+              });
+            }
+          }
+
+          const newLesson = {
+            id: Date.now().toString(),
+            title,
+            type: 'story',
+            scenes: generatedScenes,
+            createdAt: Date.now()
+          };
+
+          setCurrentMovie(newLesson);
+          setPlayerIndex(0);
+          setIsEnded(false);
+          setPlayerIsPlaying(true);
+          setActiveView('player');
+        } catch (err) {
+          showToast("تعذر إنهاء العمل بالذكاء الاصطناعي، جاري التشغيل بذكاء جهازك المحلي التلقائي الآن.", "error");
+          // Revert directly
+          const sceneTexts = text.split(/[.،؛؟\n]+/).map(s => s.trim()).filter(s => s.length > 3).slice(0, 5);
+          if (sceneTexts.length === 0) sceneTexts.push(text);
+
+          const generatedScenes = sceneTexts.map(sceneText => {
+            const svgMarkup = generateLocalArtSvg(sceneText);
+            const b64 = btoa(unescape(encodeURIComponent(svgMarkup.trim())));
+            return {
+              img: `data:image/svg+xml;base64,${b64}`,
+              text: sceneText,
+              audio: null,
+              audioSource: 'local',
+              imgMethodUsed: 'svg-local-offline'
+            };
+          });
+
+          const newLesson = {
+            id: Date.now().toString(),
+            title,
+            type: 'story',
+            scenes: generatedScenes,
+            createdAt: Date.now()
+          };
+
+          setCurrentMovie(newLesson);
+          setPlayerIndex(0);
+          setIsEnded(false);
+          setPlayerIsPlaying(true);
+          setActiveView('player');
+        } finally {
+          setLoading({ active: false, text: '' });
+        }
+      };
+
+      // ---- Image Slicer Logic ----
+      const handleImageUpload = (e) => {
+        const file = e.target.files?.[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = (event) => {
+            setUploadedImage(event.target?.result);
+          };
+          reader.readAsDataURL(file);
+        }
+      };
+
+      const processImageMode = async () => {
+        if (!uploadedImage) {
+          showToast("برجاء رفع أو اختيار صورة أولاً", "error");
+          return;
+        }
+        const title = imageTitle.trim() || 'درس تفاعلي مصور';
+
+        setLoading({ active: true, text: 'جاري تقطيع وتلوين المربعات محلياً بذكاء...' });
+
+        try {
+          const img = new Image();
+          img.src = uploadedImage;
+          await new Promise((resolve, reject) => {
+            img.onload = resolve;
+            img.onerror = reject;
+          });
+
+          const cols = settings.cols;
+          const rows = settings.rows;
+          const total = cols * rows;
+          const pw = img.width / cols;
+          const ph = img.height / rows;
+
+          const canvas = document.createElement('canvas');
+          canvas.width = pw;
+          canvas.height = ph;
+          const ctx = canvas.getContext('2d');
+
+          const generatedScenes = [];
+          const apiKey = localStorage.getItem('gemini_api_key') || '';
+          const useAi = !localModeActive && apiKey;
+
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const idx = r * cols + c;
+              setLoading({ active: true, text: `جاري تقطيع وتحليل المربع رقم ${idx + 1} من ${total}...` });
+
+              ctx.clearRect(0, 0, pw, ph);
+              ctx.drawImage(img, c * pw, r * ph, pw, ph, 0, 0, pw, ph);
+              const sliceDataUrl = canvas.toDataURL('image/jpeg', 0.85);
+
+              let extractedText = `البطاقة الشارحة رقم ${idx + 1}`;
+
+              // If has API Key, call vision API of Gemini directly.
+              if (useAi) {
+                try {
+                  const sliceBase64 = sliceDataUrl.split(',')[1];
+                  const visionPrompt = 'اقرأ النص الموجود في هذه الصورة بدقة لطلابي. إذا لم يكن هناك أي نص، قم بصف المشهد في المربع بجملة واحدة بسيطة جداً ولطيفة بأسلوب قصصي باللغة العربية للأطفال وبدون فذلكة.';
+                  const visionUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+
+                  const visRes = await fetch(visionUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                      contents: [{
+                        parts: [
+                          { text: visionPrompt },
+                          { inlineData: { mimeType: 'image/jpeg', data: sliceBase64 } }
+                        ]
+                      }]
+                    })
+                  });
+                  if (visRes.ok) {
+                    const visData = await visRes.json();
+                    extractedText = visData.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || extractedText;
+                  }
+                } catch {
+                  // Revert gracefully
+                }
+              }
+
+              generatedScenes.push({
+                img: sliceDataUrl,
+                text: extractedText,
+                audio: null,
+                audioSource: 'local',
+                imgMethodUsed: 'slice'
+              });
+            }
+          }
+
+          const newLesson = {
+            id: Date.now().toString(),
+            title,
+            type: 'image',
+            scenes: generatedScenes,
+            createdAt: Date.now()
+          };
+
+          setCurrentMovie(newLesson);
+          setPlayerIndex(0);
+          setIsEnded(false);
+          setPlayerIsPlaying(true);
+          setActiveView('player');
+        } catch (e) {
+          showToast("حدث خطأ في معالجة الصور: " + e.message, "error");
+        } finally {
+          setLoading({ active: false, text: '' });
+        }
+      };
+
+      // ---- Playback Narrator Synchronization Flow ----
+      useEffect(() => {
+        if (activeView === 'player' && currentMovie && playerIsPlaying && !isEnded) {
+          const scene = currentMovie.scenes[playerIndex];
+          
+          if (typeof window !== 'undefined' && window.speechSynthesis) {
+            window.speechSynthesis.cancel();
+          }
+
+          if (!isMuted) {
+            // Safe Native Speech synthesis (Free, direct, local, high performance)
+            playSpeechSynthesis();
+          } else {
+            // Muted timeout transitions
+            timerRef.current = setTimeout(() => {
+              advancePlayer();
+            }, settings.duration * 1000);
+          }
+
+          function playSpeechSynthesis() {
+            if (typeof window === 'undefined' || !window.speechSynthesis) {
+              timerRef.current = setTimeout(() => {
+                advancePlayer();
+              }, settings.duration * 1000);
+              return;
+            }
+
+            const utterance = new SpeechSynthesisUtterance(scene.text);
+            utterance.lang = 'ar';
+            
+            const voices = window.speechSynthesis.getVoices();
+            const arVoice = voices.find(v => v.lang.startsWith('ar'));
+            if (arVoice) {
+              utterance.voice = arVoice;
+            }
+
+            if (settings.voice === 'Puck') {
+              utterance.rate = 1.15;
+              utterance.pitch = 1.25;
+            } else if (settings.voice === 'Charon') {
+              utterance.rate = 0.85;
+              utterance.pitch = 0.95;
+            } else if (settings.voice === 'Kore') {
+              utterance.rate = 1.0;
+              utterance.pitch = 1.1;
+            } else {
+              utterance.rate = 1.0;
+              utterance.pitch = 1.0;
+            }
+
+            utterance.onend = () => {
+              timerRef.current = setTimeout(() => {
+                advancePlayer();
+              }, 800);
+            };
+
+            utterance.onerror = () => {
+              timerRef.current = setTimeout(() => {
+                advancePlayer();
+              }, settings.duration * 1000);
+            };
+
+            window.speechSynthesis.speak(utterance);
+          }
+
+          return () => {
+            if (typeof window !== 'undefined' && window.speechSynthesis) {
+              window.speechSynthesis.cancel();
+            }
+            if (timerRef.current) {
+              clearTimeout(timerRef.current);
+            }
+          };
+        }
+      }, [activeView, currentMovie, playerIndex, playerIsPlaying, isMuted, isEnded]);
+
+      const advancePlayer = () => {
+        if (!currentMovie) return;
+        if (playerIndex < currentMovie.scenes.length - 1) {
+          setPlayerIndex(prev => prev + 1);
+        } else {
+          setIsEnded(true);
+          setPlayerIsPlaying(false);
+        }
+      };
+
+      const togglePlay = () => {
+        if (isEnded) {
+          setPlayerIndex(0);
+          setIsEnded(false);
+          setPlayerIsPlaying(true);
+        } else {
+          const target = !playerIsPlaying;
+          setPlayerIsPlaying(target);
+          if (typeof window !== 'undefined' && window.speechSynthesis) {
+            if (!target) window.speechSynthesis.pause();
+            else window.speechSynthesis.resume();
+          }
+        }
+      };
+
+      const stopPlayerContext = () => {
+        setPlayerIsPlaying(false);
+        if (typeof window !== 'undefined' && window.speechSynthesis) {
+          window.speechSynthesis.cancel();
+        }
+        if (timerRef.current) {
+          clearTimeout(timerRef.current);
+        }
+      };
+
+      const triggerAssetsDownload = () => {
+        if (!currentMovie) return;
+        showToast("جاري إعداد محتويات العرض للتصدير في جهازك...");
+
+        currentMovie.scenes.forEach((scene, index) => {
+          const imgLink = document.createElement('a');
+          imgLink.href = scene.img;
+          imgLink.download = `${currentMovie.title} - مشهد ${index + 1}.png`;
+          document.body.appendChild(imgLink);
+          imgLink.click();
+          document.body.removeChild(imgLink);
+        });
+
+        showToast("✓ تم تنزيل كافة الرسوم التوضيحية بنجاح!");
+      };
+
+      // Settings Save
+      const saveCustomSettingsKey = () => {
+        const keyInput = document.getElementById('custom-key-field')?.value.trim();
+        if (keyInput) {
+          localStorage.setItem('gemini_api_key', keyInput);
+          showToast("✓ تم حفظ مفتاح API المخصص المرفق بنجاح!");
+        } else {
+          localStorage.removeItem('gemini_api_key');
+          showToast("تم إزالة المفتاح، والاعتماد على وضع العمل المحلي التلقائي.");
+        }
+      };
+
+      return (
+        <div className="min-h-screen bg-slate-950 text-slate-50 flex flex-col justify-between">
+          
+          {/* Header */}
+          <nav className="sticky top-0 z-40 bg-slate-900/80 backdrop-blur-md border-b border-white/10 px-6 py-4 flex justify-between items-center shadow-lg">
+            <div className="flex items-center gap-3 cursor-pointer select-none" onClick={() => { stopPlayerContext(); setActiveView('home'); }}>
+              <div className="bg-gradient-to-tr from-purple-600 to-indigo-600 p-2.5 rounded-xl text-white shadow-md">
+                <svg className="w-6 h-6 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+              </div>
+              <div>
+                <h1 className="text-xl md:text-2xl font-black bg-gradient-to-r from-purple-400 via-indigo-300 to-teal-400 bg-clip-text text-transparent">منصة المعلم المبدع (نسخة GitHub)</h1>
+                <p className="text-xs text-slate-400 font-medium">مشغل ومكتبة الدروس والقصص السينمائية المتنقل</p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-4">
+              <div className="hidden md:flex items-center gap-2.5 bg-slate-950/50 border border-white/5 py-1.5 px-3.5 rounded-2xl shadow-inner">
+                <span className={`w-2 h-2 rounded-full ${localModeActive ? 'bg-amber-400' : 'bg-teal-400 animate-pulse'}`} />
+                <span className="text-xs font-bold text-slate-300">
+                  {localModeActive ? "الوضع المحلي المباشر" : "الوضع السحابي الفعال"}
+                </span>
+                <button 
+                  onClick={toggleLocalMode}
+                  className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border border-transparent transition-colors ${localModeActive ? 'bg-amber-500' : 'bg-slate-700'}`}
+                >
+                  <span className={`pointer-events-none inline-block h-3.5 w-3.5 transform rounded-full bg-white transition duration-200 ${localModeActive ? 'translate-x-3.5' : '-translate-x-0'}`} />
+                </button>
+              </div>
+
+              <div className="flex items-center gap-3">
+                <button 
+                  onClick={() => { stopPlayerContext(); setActiveView('gallery'); }} 
+                  className={`px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition ${activeView === 'gallery' ? 'bg-indigo-600 text-white' : 'bg-white/5 hover:bg-white/10 text-slate-200'}`}
+                >
+                  <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                  <span className="hidden sm:inline">مكتبة الدروس</span>
+                </button>
+                
+                <button 
+                  onClick={() => { stopPlayerContext(); setActiveView('settings'); }} 
+                  className={`p-2.5 rounded-xl transition ${activeView === 'settings' ? 'bg-teal-600' : 'bg-white/5 hover:bg-white/10'}`}
+                  title="الإعدادات ومفتاح التحكم"
+                >
+                  <svg className="w-5 h-5 text-slate-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                </button>
+              </div>
+            </div>
+          </nav>
+
+          {/* Toast Notification */}
+          {toast && (
+            <div className={`fixed top-24 left-1/2 -translate-x-1/2 px-6 py-3.5 rounded-2xl font-bold shadow-2xl text-center backdrop-blur-md z-50 transform animate-in slide-in-from-top-6 duration-300 ${toast.type === 'error' ? 'bg-red-500/20 text-red-300 border border-red-500/30' : 'bg-teal-500/20 text-teal-300 border border-teal-500/30'}`}>
+              {toast.msg}
+            </div>
+          )}
+
+          {/* Core Content */}
+          <main className="max-w-6xl mx-auto px-6 py-10 w-full flex-grow">
+
+            {/* VIEW: HOME */}
+            {activeView === 'home' && (
+              <div className="space-y-12">
+                <div className="text-center space-y-4 max-w-2xl mx-auto">
+                  <h2 className="text-4xl md:text-5xl font-black leading-tight">ابنِ درساً تفاعلياً <span className="bg-gradient-to-r from-teal-400 to-indigo-400 bg-clip-text text-transparent">بأعلى وضوح</span></h2>
+                  <p className="text-lg text-slate-400 leading-relaxed">حوّل الأفكار والنصوص أو الصور والمراجعات المطبوعة إلى أفلام كرتونية ناطقة غامرة بالمشاهد التوضيحية لشد انتباه طلابك.</p>
+                  <div className="flex justify-center gap-2 text-sm text-yellow-400 font-bold bg-yellow-400/5 py-2 px-4 rounded-full w-fit mx-auto border border-yellow-400/20">
+                    <span>✨</span>
+                    <span>خاصة بطلاب المعلم المتميز أ. مصطفى عبد العال دحروج</span>
+                  </div>
+                </div>
+
+                {/* Local Mode Notice Info */}
+                <div className="bg-gradient-to-r from-slate-900 via-indigo-950/20 to-slate-900 border border-indigo-500/15 p-5 rounded-3xl flex flex-col sm:flex-row items-center justify-between gap-5 max-w-3xl mx-auto shadow-inner">
+                  <div className="flex items-center gap-4 text-right">
+                    <div className="bg-amber-500/10 text-amber-400 p-3 rounded-2xl shrink-0">
+                      <svg className="w-6 h-6 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-slate-200 text-sm md:text-base">جاهزة تماماً للتشغيل على صفحات GitHub المتنقلة!</h4>
+                      <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+                        هذه النسخة مجهزة للعمل بشكل مستقل وصامت بدون خوادم. تستعمل الرسام التعليمي المبتكر أوفلاين والتعليق الصوتي المباشر لجهازك لتعمل دائماً وبأقصى سرعة!
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-8 pt-6">
+                  {/* Story */}
+                  <div 
+                    onClick={() => setActiveView('story-mode')} 
+                    className="group bg-gradient-to-b from-slate-900 to-slate-900/50 hover:from-indigo-950/20 hover:to-indigo-950/5 p-8 rounded-3xl border border-white/5 hover:border-indigo-500/30 cursor-pointer shadow-xl transition-all duration-300 transform hover:-translate-y-1.5"
+                  >
+                    <div className="w-14 h-14 bg-indigo-500/10 text-indigo-400 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                      <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                    </div>
+                    <h3 className="text-2xl font-bold mb-3 text-indigo-300">تحويل قصة أو موضوع إلى مشاهد كرتونية</h3>
+                    <p className="text-slate-400 leading-relaxed text-sm md:text-base">اكتب قصة خيالية أو مفهوماً علمياً، والذكاء الاصطناعي سيقوم تلقائياً بتفكيكها إلى 5 مشاهد، ورسم صورة 3D خلابة وتأليف الراوي الصوتي لكل مشهد!</p>
+                  </div>
+
+                  {/* Image slice */}
+                  <div 
+                    onClick={() => setActiveView('image-mode')} 
+                    className="group bg-gradient-to-b from-slate-900 to-slate-900/50 hover:from-teal-950/20 hover:to-teal-950/5 p-8 rounded-3xl border border-white/5 hover:border-teal-500/30 cursor-pointer shadow-xl transition-all duration-300 transform hover:-translate-y-1.5"
+                  >
+                    <div className="w-14 h-14 bg-teal-500/10 text-teal-400 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                      <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+                    </div>
+                    <h3 className="text-2xl font-bold mb-3 text-teal-300">تقطيع وتحليل صورة تعليمية تفصيلية</h3>
+                    <p className="text-slate-400 leading-relaxed text-sm md:text-base">ارفع أي صورة (خريطة جغرافية، رسومات للأطفال، ملصقات جدارية)، وقم بتقطيعها لمصفوفة تفاعلية ناطقة، وسيروي الراوي كل مربع منها بذكاء وفهم كامل!</p>
+                  </div>
+                </div>
+
+                {/* Quick lessons view */}
+                {savedLessons.length > 0 && (
+                  <div className="space-y-4 pt-10">
+                    <div className="flex justify-between items-center border-b border-white/5 pb-3">
+                      <h3 className="text-xl font-bold text-slate-200">آخر الأفلام والمصنفات في مكتبتك</h3>
+                      <button onClick={() => setActiveView('gallery')} className="text-sm font-bold text-indigo-400 hover:text-indigo-300">عرض الكل ←</button>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                      {savedLessons.slice(0, 3).map((lesson) => (
+                        <div 
+                          key={lesson.id} 
+                          onClick={() => { setCurrentMovie(lesson); setPlayerIndex(0); setIsEnded(false); setPlayerIsPlaying(true); setActiveView('player'); }}
+                          className="group cursor-pointer bg-slate-900/40 rounded-2xl overflow-hidden border border-white/5 hover:border-white/10 transition shadow"
+                        >
+                          <div className="aspect-video relative overflow-hidden bg-slate-950">
+                            <img src={lesson.scenes[0]?.img} alt={lesson.title} className="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                          </div>
+                          <div className="p-4 flex justify-between items-center">
+                            <span className="font-bold text-slate-200 truncate pr-2">{lesson.title}</span>
+                            <span className="text-emerald-400">▶</span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* VIEW: STORY MODE */}
+            {activeView === 'story-mode' && (
+              <div className="max-w-3xl mx-auto space-y-6">
+                <button 
+                  onClick={() => { stopPlayerContext(); setActiveView('home'); }} 
+                  className="px-4 py-2 bg-white/5 hover:bg-white/10 rounded-xl text-sm font-bold flex items-center gap-2 transition text-slate-300"
+                >
+                  عودة للرئيسية
+                </button>
+
+                <div className="bg-slate-900 border border-white/10 rounded-3xl p-6 md:p-8 space-y-6">
+                  <div className="border-b border-white/5 pb-4">
+                    <span className="text-3xl">✍️</span>
+                    <h2 className="text-2xl font-black text-indigo-300 mt-2">منشئ القصص والمفاهيم الكرتونية التفاعلية</h2>
+                    <p className="text-xs text-slate-400 mt-1">اكتب قصة أطفال أو فقرة تعليمية وسأرسمها لك كعرض متحرك يروي نفسه</p>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div>
+                      <label className="block text-sm font-semibold text-slate-300 mb-2">🏷️ عنوان القصة / الدرس</label>
+                      <input 
+                        type="text" 
+                        value={storyTitle} 
+                        onChange={e => setStoryTitle(e.target.value)} 
+                        placeholder="مثال: ذكاء الثعلب الصغير في الصحراء..." 
+                        className="w-full bg-slate-950 border border-white/10 focus:border-indigo-500 rounded-xl px-4 py-3 outline-none text-slate-100 placeholder:text-slate-600 font-bold"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-slate-300 mb-2">📝 القصة أو المحتوى التعليمي</label>
+                      <textarea 
+                        value={storyText} 
+                        onChange={e => setStoryText(e.target.value)} 
+                        rows={6}
+                        placeholder="اكتب القصة هنا... (مثال: كان هناك عصفور صغير هارب من الشمس الحارقة. وجد غيمة ممطرة وجميلة، ومكث تحتها يغرد ويلعب بسعادة وأمان...)" 
+                        className="w-full bg-slate-950 border border-white/10 focus:border-indigo-500 rounded-xl px-4 py-3 outline-none text-slate-100 placeholder:text-slate-600 resize-none leading-relaxed"
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-400 mb-2">🎤 صوت المعلم وقارئ الدرس</label>
+                        <select 
+                          value={settings.voice}
+                          onChange={e => setSettings({...settings, voice: e.target.value})}
+                          className="w-full bg-slate-950 border border-white/10 focus:border-indigo-500 rounded-xl px-4 py-3 outline-none text-slate-200"
+                        >
+                          <option value="Puck">أرنب ذكي ومرح (Puck)</option>
+                          <option value="Charon">حكيم هادئ وصديق (Charon)</option>
+                          <option value="Kore">أستاذة مبدعة ناعمة (Kore)</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-400 mb-2">⏱️ تأثير الحركة السينمائي</label>
+                        <select 
+                          value={settings.transition}
+                          onChange={e => setSettings({...settings, transition: e.target.value})}
+                          className="w-full bg-slate-950 border border-white/10 focus:border-indigo-500 rounded-xl px-4 py-3 outline-none text-slate-200"
+                        >
+                          <option value="zoom">تكبير درامي مشوق (Zoom In)</option>
+                          <option value="pan">تحريك أفقي مريح (Pan)</option>
+                          <option value="fade">تلاشي وتحول ناعم (Fade)</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <button 
+                      onClick={processStoryMode}
+                      className="w-full mt-4 py-4 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white rounded-2xl font-black text-xl shadow-lg transition-transform hover:-translate-y-0.5"
+                    >
+                      اصنع الرسوم التوضيحية والفيلم الكرتوني!
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* VIEW: IMAGE MODE */}
+            {activeView === 'image-mode' && (
+              <div className="max-w-3xl mx-auto space-y-6">
+                <button 
+                  onClick={() => { stopPlayerContext(); setActiveView('home'); }} 
+                  className="px-4 py-2 bg-white/5 hover:bg-white/10 rounded-xl text-sm font-bold flex items-center gap-2 transition text-slate-300"
+                >
+                  عودة للرئيسية
+                </button>
+
+                <div className="bg-slate-900 border border-white/10 rounded-3xl p-6 md:p-8 space-y-6">
+                  <div className="border-b border-white/5 pb-4">
+                    <span className="text-3xl">🖼️</span>
+                    <h2 className="text-2xl font-black text-teal-300 mt-2">مقطع الصور والوسائل التفاعلية الذكي</h2>
+                    <p className="text-xs text-slate-400 mt-1">ارفع أي صورة مجمعة، لوحدة درس، أو وسيلة، وقم بتقسيمها لنطق وشرح أجزائها بصوت نقي</p>
+                  </div>
+
+                  <div className="space-y-6">
+                    <div>
+                      <label className="block text-sm font-semibold text-slate-300 mb-2">🏷️ عنوان الدرس المصور</label>
+                      <input 
+                        type="text" 
+                        value={imageTitle} 
+                        onChange={e => setImageTitle(e.target.value)} 
+                        placeholder="مثال: شرح أركان الإسلام الخمسة..." 
+                        className="w-full bg-slate-950 border border-white/10 focus:border-teal-500 rounded-xl px-4 py-3 outline-none text-slate-100 placeholder:text-slate-600 font-bold"
+                      />
+                    </div>
+
+                    <input 
+                      type="file" 
+                      ref={fileInputRef} 
+                      onChange={handleImageUpload} 
+                      accept="image/*" 
+                      className="hidden" 
+                    />
+
+                    {!uploadedImage ? (
+                      <div 
+                        onClick={() => fileInputRef.current?.click()}
+                        className="border-2 border-dashed border-teal-500/40 bg-teal-500/5 hover:bg-teal-500/10 rounded-2xl p-12 text-center cursor-pointer group"
+                      >
+                        <svg className="w-12 h-12 text-teal-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                        <p className="text-lg font-bold text-slate-200">انقر هنا لرفع صورة الوسيلة التعليمية</p>
+                        <p className="text-xs text-slate-500 mt-1">PNG, JPG, JPEG, WEBP</p>
+                      </div>
+                    ) : (
+                      <div className="space-y-6">
+                        <div className="relative rounded-2xl overflow-hidden border border-white/15 bg-black/60 p-4 flex flex-col items-center">
+                          <img src={uploadedImage} alt="Preview" className="max-h-72 rounded-lg object-contain shadow-md" />
+                          <button 
+                            onClick={() => setUploadedImage(null)}
+                            className="mt-3 px-4 py-1.5 bg-red-500/15 hover:bg-red-500 text-red-300 rounded-xl text-xs font-bold transition"
+                          >
+                            تغيير الصورة
+                          </button>
+                        </div>
+
+                        {/* Slicing options */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 bg-slate-950 p-6 rounded-2xl border border-white/5">
+                          <div>
+                            <label className="block text-xs font-bold text-slate-400 mb-2">📐 أعمدة التقطيع: <span className="text-teal-400 font-extrabold">{settings.cols} أعمدة</span></label>
+                            <input 
+                              type="range" 
+                              min={1} 
+                              max={4} 
+                              value={settings.cols} 
+                              onChange={e => setSettings({...settings, cols: parseInt(e.target.value)})}
+                              className="w-full accent-teal-500"
+                            />
+                          </div>
+
+                          <div>
+                            <label className="block text-xs font-bold text-slate-400 mb-2">📏 صفوف التقطيع: <span className="text-teal-400 font-extrabold">{settings.rows} صفوف</span></label>
+                            <input 
+                              type="range" 
+                              min={1} 
+                              max={4} 
+                              value={settings.rows} 
+                              onChange={e => setSettings({...settings, rows: parseInt(e.target.value)})}
+                              className="w-full accent-teal-500"
+                            />
+                          </div>
+                        </div>
+
+                        <button 
+                          onClick={processImageMode}
+                          className="w-full py-4 bg-gradient-to-r from-teal-600 to-indigo-600 hover:from-teal-500 hover:to-indigo-500 text-white rounded-2xl font-black text-xl shadow shadow-teal-600/25"
+                        >
+                          ✂️ قطع كدرس تفاعلي ناطق الآن!
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* VIEW: PLAYER (CINEMATIC) */}
+            {activeView === 'player' && currentMovie && (
+              <div className="max-w-4xl mx-auto space-y-6">
+                <div className="flex justify-between items-center bg-slate-900/50 p-4 rounded-2xl border border-white/5">
+                  <button 
+                    onClick={() => { stopPlayerContext(); setActiveView('home'); }} 
+                    className="px-4 py-2 bg-white/5 hover:bg-white/10 rounded-xl text-xs font-bold transition flex items-center gap-1 text-slate-300"
+                  >
+                    ← عودة للرئيسية
+                  </button>
+                  <h3 className="text-xl font-bold bg-gradient-to-r from-teal-300 to-purple-300 bg-clip-text text-transparent">{currentMovie.title}</h3>
+                  <span className="text-xs bg-emerald-500/10 text-emerald-300 font-semibold px-2.5 py-1 rounded-full">
+                    مربع {playerIndex + 1} من {currentMovie.scenes.length}
+                  </span>
+                </div>
+
+                {/* Info block */}
+                {currentMovie.scenes[playerIndex] && (
+                  <div className="flex flex-wrap gap-2 justify-center bg-slate-900/20 p-2.5 rounded-2xl border border-white/5 text-xs text-amber-300 font-bold">
+                    <span>📢 نظام التقطيع والتعليق الصوتي المباشر التلقائي فائق الدقة</span>
+                  </div>
+                )}
+
+                {/* Stage */}
+                <div className="relative aspect-video w-full bg-black rounded-3xl overflow-hidden border border-white/10 shadow-[0_4px_40px_rgba(51,65,85,0.4)]">
+                  {!isEnded ? (
+                    <>
+                      <img 
+                        key={playerIndex}
+                        src={currentMovie.scenes[playerIndex]?.img} 
+                        alt="Scene illustration" 
+                        className={`absolute inset-0 w-full h-full object-cover origin-center
+                          ${settings.transition === 'zoom' ? 'animate-[zoomIn_10s_ease-out_forwards]' : ''}
+                          ${settings.transition === 'pan' ? 'animate-[panRight_10s_ease-out_forwards] scale-110' : ''}
+                          ${settings.transition === 'fade' ? 'animate-[fadeIn_0.8s_ease-out_forwards]' : ''}
+                        `}
+                      />
+
+                      {/* Bubble box */}
+                      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-11/12 max-w-2xl z-20">
+                        <div className="bg-white text-slate-900 text-base md:text-2xl font-black p-5 md:p-6 rounded-3xl border-4 border-teal-500 shadow-[0_10px_30px_rgba(0,0,0,0.5)] text-center relative animate-[bubblePop_0.4s_cubic-bezier(0.175,0.885,0.32,1.275)_forwards]">
+                          {currentMovie.scenes[playerIndex]?.text}
+                          <div className="absolute -bottom-[18px] left-1/2 -translate-x-1/2 border-t-[18px] border-t-teal-500 border-l-[16px] border-l-transparent border-r-[16px] border-r-transparent"></div>
+                          <div className="absolute -bottom-[12px] left-1/2 -translate-x-1/2 border-t-[14px] border-t-white border-l-[12px] border-l-transparent border-r-[12px] border-r-transparent z-10"></div>
+                        </div>
+                      </div>
+                    </>
+                  ) : (
+                    /* Celebration */
+                    <div className="absolute inset-0 bg-slate-900/95 flex flex-col items-center justify-center p-8 text-center">
+                      <span className="text-6xl animate-bounce">🏆</span>
+                      <h2 className="text-3xl font-black mt-4 bg-gradient-to-r from-yellow-300 to-orange-400 bg-clip-text text-transparent">تقدير وتفوق كامل!</h2>
+                      <p className="text-slate-300 mt-2 text-base max-w-md mx-auto leading-relaxed">أنهيت عرض الفيلم التعليمي بنجاح متميز. يمكنك الآن حفظ العرض بالمكتبة على جهازك لتشغيله في أي وقت.</p>
+                      
+                      <div className="flex flex-wrap justify-center gap-3 mt-8">
+                        <button 
+                          onClick={() => { setIsEnded(false); setPlayerIndex(0); setPlayerIsPlaying(true); }}
+                          className="px-6 py-2.5 bg-teal-500 hover:bg-teal-400 rounded-xl font-bold text-sm transition"
+                        >
+                          إعادة العرض
+                        </button>
+                        <button 
+                          onClick={() => { stopPlayerContext(); saveLessonToDB(currentMovie); }}
+                          className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-500 rounded-xl font-bold text-sm transition"
+                        >
+                          حفظ بالمكتبة
+                        </button>
+                        <button 
+                          onClick={() => { stopPlayerContext(); setActiveView('home'); }}
+                          className="px-6 py-2.5 bg-slate-800 rounded-xl font-bold text-sm transition"
+                        >
+                          درس جديد
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* Dashboard controls */}
+                <div className="grid grid-cols-2 gap-4 items-center">
+                  <div className="flex gap-2">
+                    <button 
+                      onClick={togglePlay}
+                      className="flex-grow py-3 px-4 bg-indigo-600 hover:bg-indigo-500 transition font-black rounded-xl text-sm"
+                    >
+                      {isEnded ? "🔄 إعادة تشغيل" : playerIsPlaying ? "⏸ إيقاف مؤقت" : "▶ تشغيل العرض"}
+                    </button>
+
+                    <button 
+                      onClick={() => setIsMuted(m => !m)}
+                      className={`p-3 rounded-xl border transition ${isMuted ? 'bg-red-500/10 border-red-500/30' : 'bg-slate-800 border-white/5'}`}
+                    >
+                      {isMuted ? "🔇" : "🔊"}
+                    </button>
+                  </div>
+
+                  <div className="flex gap-2 justify-end">
+                    <button 
+                      onClick={() => { saveLessonToDB(currentMovie); }}
+                      className="px-4 py-3 bg-teal-600/20 hover:bg-teal-600/30 border border-teal-500/35 rounded-xl text-xs font-bold transition"
+                    >
+                      💾 حفظ محلي
+                    </button>
+
+                    <button 
+                      onClick={triggerAssetsDownload}
+                      className="px-4 py-3 bg-slate-800 hover:bg-slate-700 border border-white/10 rounded-xl text-xs font-bold transition"
+                    >
+                      📥 تنزيل الصور
+                    </button>
+                  </div>
+                </div>
+
+                {/* Progress bar */}
+                <div className="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden border border-white/5 mt-4">
+                  <div 
+                    className="h-full bg-gradient-to-r from-teal-400 to-indigo-505 transition-all duration-300"
+                    style={{ width: `${((playerIndex + (isEnded ? 1 : 0)) / currentMovie.scenes.length) * 100}%` }}
+                  ></div>
+                </div>
+              </div>
+            )}
+
+            {/* VIEW: GALLERY */}
+            {activeView === 'gallery' && (
+              <div className="space-y-6">
+                <div className="flex justify-between items-center mb-4">
+                  <button onClick={() => setActiveView('home')} className="px-4 py-2 bg-white/5 rounded-xl text-sm font-bold transition text-slate-300">
+                    ← عودة للرئيسية
+                  </button>
+                  <h2 className="text-2xl md:text-3xl font-black bg-gradient-to-r from-indigo-400 to-teal-400 bg-clip-text text-transparent">📚 مكتبة دروس ومؤلفات المعلم</h2>
+                  <div className="w-10"></div>
+                </div>
+
+                {savedLessons.length === 0 ? (
+                  <div className="text-center py-20 bg-slate-900/40 rounded-3xl border border-white/5 space-y-4">
+                    <span className="text-5xl block">📭</span>
+                    <h3 className="text-lg font-bold text-slate-300">المكتبة فارغة حالياً</h3>
+                    <p className="text-sm text-slate-500 max-w-sm mx-auto">اصنع دروسك وقصصك في الشاشة الأولى واضغط زر الحفظ لتخزينها في ذاكرة جهازك دائماً!</p>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {savedLessons.map((lesson) => (
+                      <div 
+                        key={lesson.id}
+                        onClick={() => {
+                          setCurrentMovie(lesson);
+                          setPlayerIndex(0);
+                          setIsEnded(false);
+                          setPlayerIsPlaying(true);
+                          setActiveView('player');
+                        }}
+                        className="group bg-slate-900/50 hover:bg-slate-900 rounded-2xl overflow-hidden border border-white/5 hover:border-white/10 cursor-pointer shadow-lg transition-transform hover:-translate-y-1"
+                      >
+                        <div className="aspect-video relative overflow-hidden bg-slate-950">
+                          <img src={lesson.scenes[0]?.img} alt={lesson.title} className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                          <span className={`absolute top-3 right-3 text-xs font-bold px-2.5 py-1 rounded-full text-white ${lesson.type === 'image' ? 'bg-teal-600' : 'bg-indigo-600'}`}>
+                            {lesson.type === 'image' ? 'درس مصوّر' : 'قصة ذكية'}
+                          </span>
+                        </div>
+
+                        <div className="p-4 flex justify-between items-start">
+                          <div>
+                            <h4 className="font-bold text-slate-100 truncate group-hover:text-amber-300 max-w-[200px]">{lesson.title}</h4>
+                            <p className="text-xs text-slate-500 mt-1">{lesson.scenes.length} مشهد تفاعلي ناطق</p>
+                          </div>
+                          <button 
+                            onClick={(e) => deleteLessonFromDB(lesson.id, e)}
+                            className="p-2 bg-red-500/10 hover:bg-red-500/20 text-red-400 rounded-xl"
+                            title="حذف الدرس"
+                          >
+                            ×
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* VIEW: SETTINGS */}
+            {activeView === 'settings' && (
+              <div className="max-w-xl mx-auto space-y-6">
+                <button onClick={() => setActiveView('home')} className="px-4 py-2 bg-white/5 rounded-xl text-sm font-bold transition text-slate-300">
+                  ← الرئيسية
+                </button>
+
+                <div className="bg-slate-900 border border-white/10 rounded-3xl p-6 md:p-8 space-y-6">
+                  <div className="border-b border-white/5 pb-4">
+                    <span className="text-2xl">⚙️</span>
+                    <h3 className="text-xl font-bold mt-2">إعدادات الاتصال والرموز المخصصة</h3>
+                    <p className="text-xs text-slate-400 mt-1">امنع انقطاع الخدمة عبر دمج كود Gemini الخاص بشكل مباشر من متصفحك</p>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div>
+                      <label className="block text-sm font-bold text-slate-300 mb-2">🔑 مفتاح Gemini API المخصص (اختياري)</label>
+                      <input 
+                        type="password" 
+                        id="custom-key-field"
+                        defaultValue={localStorage.getItem('gemini_api_key') || ''}
+                        placeholder="AIzaSy..." 
+                        className="w-full bg-slate-950 border border-white/10 focus:border-indigo-500 rounded-xl px-4 py-3 outline-none text-slate-100 font-mono text-sm"
+                      />
+                      <p className="text-[10px] text-slate-500 mt-2 leading-relaxed">
+                        نصيحة: إدخال رمز API Key مجاني من موقع ai.google.dev في هذا الحقل سيمكّن الصفحة من العمل بتقنية كشف السيناريوهات وتقطيع الصور وتحليل الخرائط وروايتها بالذكاء الاصطناعي السحابي بشكل كامل ومستقل على تطبيقك في هواتف الطلاب أو موقع GitHub Pages!
+                      </p>
+                    </div>
+
+                    <button 
+                      onClick={saveCustomSettingsKey}
+                      className="w-full py-3 bg-indigo-600 hover:bg-indigo-500 rounded-xl font-bold text-sm transition"
+                    >
+                      حفظ وتأكيد المفتاح
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+
+          </main>
+
+          {/* Loader Overlay */}
+          {loading.active && (
+            <div className="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 flex flex-col items-center justify-center text-center px-6">
+              <div className="relative flex items-center justify-center mb-6">
+                <div className="w-20 h-20 border-4 border-indigo-500/10 border-t-indigo-500 rounded-full animate-spin"></div>
+              </div>
+              <h3 className="text-2xl font-black text-slate-200 mb-2 animate-pulse">{loading.text}</h3>
+              <p className="text-sm text-slate-500 max-w-sm">الذكاء الاصطناعي يحلل محتويات الصفحة لتركيب الدرس بنقاوة تامة...</p>
+            </div>
+          )}
+
+          {/* Footer */}
+          <footer className="border-t border-white/5 py-6 text-center text-xs text-slate-500">
+            أنتجت بحب وفخر للمبدع أ. مصطفى عبد العال دحروج - منصة المعلم المبدع التفاعلية. جميع الحقوق محفوظة © 2026.
+          </footer>
+        </div>
+      );
+    }
+
+    const container = document.getElementById('root');
+    const root = ReactDOM.createRoot(container);
+    root.render(<App />);
+  </script>
+</body>
+</html>
